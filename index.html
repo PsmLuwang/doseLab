@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Lxmi</title>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+
+  <!-- fluid calculation -->
+  <form onsubmit="fluidCalculation(event)" class="max-w-md grid grid-cols-2 mx-auto p-5 gap-3">
+    <h1 class="col-span-2 font-semibold text-lg">Fluid Calculation</h1>
+
+    <div class="space-y-1">
+      <label for="totalQuantity" class="text-sm font-semibold block">Total quantity (ml)</label>
+      <input 
+        id="totalQuantity"
+        name="totalQuantity"
+        type="number"
+        onInput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+        placeholder="Total quantity"
+        class="bg-gray-200 p-3 w-full rounded-md"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label for="totalUnits" class="text-sm font-semibold block">Total units</label>
+      <input 
+        id="totalUnits"
+        name="totalUnits"
+        type="number"
+        onInput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+        placeholder="Total units"
+        class="bg-gray-200 p-3 w-full rounded-md"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label for="requiredUnits" class="text-sm font-semibold block">Required units</label>
+      <input 
+        id="requiredUnits"
+        name="requiredUnits"
+        type="number"
+        onInput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+        placeholder="Required units"
+        class="bg-gray-200 p-3 w-full rounded-md"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label for="requiredQuantity" class="text-sm font-semibold block">Required quantity (ml)</label>
+      <input 
+        id="requiredQuantity"
+        name="requiredQuantity"
+        type="number"
+        onInput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+        placeholder="Required units"
+        class="bg-gray-200 p-3 w-full rounded-md"
+      />
+    </div>
+
+    <div class="col-span-2">
+      <button type="submit" class="bg-gray-300 w-full h-12 rounded-md">Calculate</button>
+    </div>
+
+  </form>
+
+
+  <script>
+    function fluidCalculation(e) {
+      e.preventDefault();
+      const totalQuantity = e.target.totalQuantity.value;
+      const totalUnits = e.target.totalUnits.value;
+      const requiredUnits = e.target.requiredUnits.value;
+      
+      const solution = Math.round(((totalQuantity / totalUnits) * requiredUnits) * 100) / 100;
+      console.log(solution);
+      
+      const requiredQuantity = document.getElementById("requiredQuantity");
+      requiredQuantity.value = solution;
+    }
+
+
+  </script>
+</body>
+</html>
